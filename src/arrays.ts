@@ -37,7 +37,11 @@ export function stringsToIntegers(numbers: string[]): number[] {
  */
 // Remember, you can write functions as lambdas too! They work exactly the same.
 export const removeDollars = (amounts: string[]): number[] => {
-    return [];
+    return amounts.map((amount: string): number => {
+        let noMoney: string = amount.startsWith("$") ? amount.slice(1) : amount;
+        let parsed: number = parseInt(noMoney);
+        return Number.isNaN(parsed) ? 0 : parsed;
+    });
 };
 
 /**
@@ -46,7 +50,12 @@ export const removeDollars = (amounts: string[]): number[] => {
  * in question marks ("?").
  */
 export const shoutIfExclaiming = (messages: string[]): string[] => {
-    return [];
+    const noQuestions: string[] = messages.filter(
+        (message: string): boolean => !message.endsWith("?"),
+    );
+    return noQuestions.map((str: string): string =>
+        str.endsWith("!") ? str.toUpperCase() : str,
+    );
 };
 
 /**
@@ -54,7 +63,10 @@ export const shoutIfExclaiming = (messages: string[]): string[] => {
  * 4 letters long.
  */
 export function countShortWords(words: string[]): number {
-    return 0;
+    const filtered: string[] = words.filter(
+        (word: string): boolean => word.length < 4,
+    );
+    return filtered.length;
 }
 
 /**
@@ -63,7 +75,14 @@ export function countShortWords(words: string[]): number {
  * then return true.
  */
 export function allRGB(colors: string[]): boolean {
-    return false;
+    if (colors.length === 0) {
+        return true;
+    }
+    const filtered: string[] = colors.filter(
+        (color: string): boolean =>
+            !(color === "red" || color === "blue" || color === "green"),
+    );
+    return filtered.length === 0 ? true : false;
 }
 
 /**
@@ -74,7 +93,9 @@ export function allRGB(colors: string[]): boolean {
  * And the array [] would become "0=0".
  */
 export function makeMath(addends: number[]): string {
-    return "";
+    return addends.length === 0 ?
+            "0=0"
+        :   `${addends.reduce((sum, num) => sum + num, 0)}=${addends.join("+")}`;
 }
 
 /**
@@ -87,5 +108,15 @@ export function makeMath(addends: number[]): string {
  * And the array [1, 9, 7] would become [1, 9, 7, 17]
  */
 export function injectPositive(values: number[]): number[] {
-    return [];
+    const negIndex: number = values.findIndex((value) => value < 0);
+    const sumBefore: number = values
+        .slice(0, negIndex === -1 ? values.length : negIndex)
+        .reduce((sum, num) => sum + num, 0);
+    return negIndex === -1 ?
+            [...values, sumBefore]
+        :   [
+                ...values.slice(0, negIndex + 1),
+                sumBefore,
+                ...values.slice(negIndex + 1),
+            ];
 }
