@@ -12,5 +12,32 @@ export function d6(): number {
 }
 
 export function TwoDice(): React.JSX.Element {
-    return <div>Two Dice</div>;
+    const [dieOne, setDieOne] = useState<number>(1);
+    const [dieTwo, setDieTwo] = useState<number>(6);
+
+    function rollDieOne(): void {
+        setDieOne(d6());
+    }
+
+    function rollDieTwo(): void {
+        setDieTwo(d6());
+    }
+
+    return (
+        <div>
+            <span data-testid="left-die">Left Die: {dieOne}</span>
+            <span data-testid="right-die">Right Die: {dieTwo}</span>
+            <div>
+                <Button onClick={rollDieOne}>Roll Left</Button>
+                <Button onClick={rollDieTwo}>Roll Right</Button>
+            </div>
+            <div>
+                {dieOne === 1 && dieTwo === 1 ?
+                    <span>Lose</span>
+                : dieOne === dieTwo ?
+                    <span>Win</span>
+                :   <span></span>}
+            </div>
+        </div>
+    );
 }
